@@ -80,6 +80,22 @@ This also may happen for differences in titles. I learned that the actually titl
 
 To solve this I think I'll use a sqlite database. First syncing what movies I have on letterboxd watchlist (each list should be it's own table), and then cross referencing with radarr. I think that this could be done on a lowest effort apporach (so use the least requests possible). When a movie fails to search, we could fetch the tmdb from the letterboxd page.
 
+> there is also the issue with different movie releases... but that's more on radarr's end
+
 ### Adding configuration
 
-I implemented a nested dataclass structure which was inspired by a C++ project that I had done while working at BMW. I don't think it really works in the python OOP model. 
+I implemented a nested dataclass structure which was inspired by a C++ project that I had done while working at BMW. I don't think it really works in the python OOP model, but it is self documenting basically
+
+### The database
+
+I think that the only solution for the title mismatch would be to have a database which holds the following information:
+
+- A list's contents: movies
+- A movie could have been searched/indexed before by the database
+    - this means that when adding a movie, the program should only fetch the watchlist up until the latest movie which is in radarr.
+    - so i guess that this would have to change the way that `list.py` works
+
+> dev note - 02 December 2026:
+> 
+> it is getting harder and harder to image a world without where humans remain in control, especially with ever smarter computer and ever dumber leaders. And at the current speed of things i cannot be sure that i'll live to be 40. despite this i think that intentionally doing this project without any ai has given me much needed comfort. 
+

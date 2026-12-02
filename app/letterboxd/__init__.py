@@ -1,5 +1,5 @@
-from .list import requestWatchlist
-from .movie import Movie, requestMovie
+from .list import requestWatchlist, requestMovie
+from .movie import Movie
 from .parser import (
     getMoviesFromLetterboxdWatchlist,
     getNumberOfPagesFromLetterboxd,

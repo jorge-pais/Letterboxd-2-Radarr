@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import logging
+import re
 
 from .movie import Movie
 
@@ -47,12 +48,40 @@ def getNumberOfPagesFromLetterboxd(list_html: str):
         
     return int(last)
 
+# idk why but this regex isn't working withou the https://www. preamble
+TMDB_RE = re.compile(r"https:\/\/www\.themoviedb\.org\/movie\/(\d*)\/")
+IMDB_RE = re.compile(r"http:\/\/www\.imdb\.com\/title\/(tt\d*)\/")
 
 def getIndividualMovieInfo(movie_html: str):
     soup = BeautifulSoup(movie_html, 'html.parser')
 
     items = soup.find_all('a', class_='micro-button track-event')
 
-    print(items)
+    tmdb = soup.find('a', class_='micro-button track-event', string = "TMDB")
+    imdb = soup.find('a', class_='micro-button track-event', string = "IMDb")
 
-    pass
+    tmdb_id = None | int
+    imdb_id = None | str
+
+    if tmdb:
+        # there are cases where this wouldn't match with anything
+        # letterboxd as some tv shows, which are of the format:
+        # https://www.themoviedb.org/tv/89905-normal-people
+        result = TMDB_RE.match(str(tmdb.get('href')))
+        if result:
+            tmdb_id = int(result.group(1))
+
+    if imdb:
+        result = IMDB_RE.match(str(imdb.get('href')))
+        if result:
+            imdb_id = str(result.group(1))
+
+    return tmdb_id, imdb_id
+
+    # tmdb_url = str(tmdb[0]['href'])
+    # print(tmdb_url)
+    # result = TMDB_RE.match(tmdb_url)
+    # if result:
+    #     tmdb_id = result.group(1)
+    # print(result)
+

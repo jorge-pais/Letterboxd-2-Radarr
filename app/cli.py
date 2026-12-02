@@ -73,7 +73,6 @@ def movie_parse_test():
     flaresolverr = Flaresolverr(config.flaresolverr)
 
     requestMovie("https://letterboxd.com/film/louis-theroux-the-settlers/", flaresolverr)
-    
 
     pass
 

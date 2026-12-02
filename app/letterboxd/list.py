@@ -1,7 +1,7 @@
 import logging
 
 from .movie import Movie
-from .parser import getMoviesFromLetterboxdWatchlist, getNumberOfPagesFromLetterboxd
+from .parser import getMoviesFromLetterboxdWatchlist, getNumberOfPagesFromLetterboxd, getIndividualMovieInfo
 from ..flaresolverr import Flaresolverr # how do I solve this
 
 logger = logging.getLogger("letterboxd2radarr")
@@ -33,3 +33,13 @@ def requestWatchlist(user: str, flare: Flaresolverr):
 
     return movies
 
+def requestMovie(url: str, flare: Flaresolverr):
+    logger.info(f"Sending movie page request")
+    
+    movie_page = flare.request_url(url)
+    if not movie_page:
+        logger.error(f"Couldn't request movie page for {url}")
+        return None
+    
+
+    print(getIndividualMovieInfo(movie_page))

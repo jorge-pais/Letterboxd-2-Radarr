@@ -54,17 +54,6 @@ def list(url: str):
     pass
 
 @app.command()
-def config_test():
-    config = Config.load()
-    print(config)
-    # example for how to load the config 
-    config = Config.load(
-        radarr={"api_key": "aaa"},
-        flaresolverr={"port": 1234}
-    )
-    print(config)
-
-@app.command()
 def movie_parse_test():
 
     config = Config.load()

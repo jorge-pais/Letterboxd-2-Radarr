@@ -78,10 +78,3 @@ def getIndividualMovieInfo(movie_html: str):
 
     return tmdb_id, imdb_id
 
-    # tmdb_url = str(tmdb[0]['href'])
-    # print(tmdb_url)
-    # result = TMDB_RE.match(tmdb_url)
-    # if result:
-    #     tmdb_id = result.group(1)
-    # print(result)
-

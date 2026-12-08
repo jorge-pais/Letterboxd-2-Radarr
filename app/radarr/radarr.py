@@ -45,3 +45,10 @@ class Radarr:
 
         return True
 
+    # testing only
+    def listAllMovies(self):
+        movies = self.radarr.all_movies()
+
+        for movie in movies:
+            print(f"id {movie.id} {movie.title} ({movie.year}) - tmdb: {movie.tmdbId}") 
+

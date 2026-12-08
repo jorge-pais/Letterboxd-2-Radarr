@@ -1,4 +1,4 @@
-from .list import requestWatchlist, requestMovie
+from .list import Watchlist, requestMovie
 from .movie import Movie
 from .parser import (
     getMoviesFromLetterboxdWatchlist,
@@ -7,7 +7,8 @@ from .parser import (
 )
 
 __all__ = [
-    "requestWatchlist",
+    # "requestWatchlist",
+    "Watchlist",
     "requestMovie",
     "Movie",
     "getNumberOfPagesFromLetterboxd",

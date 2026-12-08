@@ -32,7 +32,7 @@ class Config:
     letterboxd: Letterboxd 
 
     @classmethod
-    def load(self, **overrides: dict) -> Config:
+    def load(self, config_file: Path = CONFIG_FILE ,**overrides: dict) -> Config:
         data : dict[str, dict] = {}
         
         if CONFIG_FILE.exists():

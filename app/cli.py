@@ -3,7 +3,7 @@ import sys
 
 import typer
 
-from .letterboxd import requestWatchlist, requestMovie
+from .letterboxd import Watchlist, requestMovie
 from .radarr import Radarr 
 from .flaresolverr import Flaresolverr
 
@@ -23,12 +23,12 @@ stdout_handler = logging.StreamHandler(stream=sys.stdout)
 def watchlist(
     user: str = typer.Argument(None, 
         help="User name to scrape"), 
+
     dry_run: bool = typer.Option(False, "--dry-run", 
         help="Scrapes letterboxd and won't add anything to radarr")
+
 ) -> None:
     """Scrape a user's watchlist from letterboxd and import it into radarr"""
-
-    logger.info("Starting up")
 
     config = Config.load()
     print(config)
@@ -37,33 +37,42 @@ def watchlist(
     flaresolverr = Flaresolverr(config.flaresolverr)
 
     logger.info(f"Requesting watchlist for user {user}")
-    movies = requestWatchlist(user, flaresolverr)
+    watchlist = Watchlist(user)
+    
+    # watchlist.request(flaresolverr)
+    #
+    # if len(watchlist.movies) == 0:
+    #     logger.error("No movies found in that watchlist")
+    #     exit(1)
+    #
+    # logger.info("Creating watchlist database")
+    # watchlist.initDatabase()
+    #
+    # logger.info("Adding movies to radarr now")
+    # if not dry_run:
+    #     for movie in watchlist.movies:
+    #         logger.info(f"Searching for {movie.name}")
+    #         radarr.searchMovieAndAdd(movie.name)
 
-    if not len(movies):
-        logger.error("No movies found in that watchlist")
-        exit(1)
-
-    logger.info("Adding movies to radarr now")
-    for movie in movies:
-        logger.info(f"Searching for {movie.name}")
-        radarr.searchMovieAndAdd(movie.name)
 
 @app.command()
 def list(url: str):
     """*not implemented yet*"""
     pass
 
-@app.command()
-def movie_parse_test():
 
-    config = Config.load()
-    print(config)
+# @app.command()
+# def movie_parse_test():
+#
+#     config = Config.load()
+#     print(config)
+#
+#     radarr = Radarr(config.radarr, dry_run = True)
+#     radarr.listAllMovies()
+#
+#     # flaresolverr = Flaresolverr(config.flaresolverr)
+#     # requestMovie("https://letterboxd.com/film/louis-theroux-the-settlers/", flaresolverr)
 
-    flaresolverr = Flaresolverr(config.flaresolverr)
-
-    requestMovie("https://letterboxd.com/film/louis-theroux-the-settlers/", flaresolverr)
-
-    pass
 
 def main() -> None:
     logging.basicConfig(

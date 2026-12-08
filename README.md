@@ -99,3 +99,24 @@ I think that the only solution for the title mismatch would be to have a databas
 > 
 > it is getting harder and harder to image a world without where humans remain in control, especially with ever smarter computer and ever dumber leaders. And at the current speed of things i cannot be sure that i'll live to be 40. despite this i think that intentionally doing this project without any ai has given me much needed comfort. 
 
+My idea is that now he'll have the following databases:
+
+- Radarr cache database (this one should be quick)
+- Databases for each watchlist on letterboxd (so one per user)
+    - Each time we run the command, it will try to find the database for that user and then we can check whether
+    - Add an option for a clean run where we ignore the database (or we build a new one that may be optionally saved)
+- Same story goes for regular lists
+- We can then have a monitor cli options which will show what the application has already synced
+- Databases should be stored in the config directory I think. this isn't orthodox but it is simple and has the advantage of only having a location for all the applications' files.
+
+#### How to store the databases
+
+I think that the state for a watchlist should be store in the config folder. Config.toml seems to be too important and should perhaps be immutable.
+
+> let's say that we store each new entry in the config.toml file. then if a user wants to do a clean fetch/read from letterboxd then he would have to go into this file and delete it manually. I think that the application should read the current state of the config folder, see if there are databases/lists/watchlists and initialize itself
+
+### 08-12-2026 Database is working
+
+Just added a self managed database for letterboxd watchlists. I still haven't added tmdb and imdb fetching to the watchlist class. Having a database now, seems to complicate things further.
+
+For example, if I sync my watchlist and then watch a couple of movies from the top, how should i handle this? should the watchlist database still keep track of it (i think so, it is easier and i think that for radarr we want to keep the most movies possible)

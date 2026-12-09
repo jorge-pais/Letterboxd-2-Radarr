@@ -20,7 +20,6 @@ class Watchlist():
     url : str
     last_sync : dt.datetime 
     database : Path
-    # db_file : None # sqlite3 - perhaps this should responsability of another class
 
     def __init__(self, user: str):
         self.user = user
@@ -53,8 +52,6 @@ class Watchlist():
 
                 self.movies += getMoviesFromLetterboxdWatchlist(watchlist_page)
 
-        # return self.movies
-
     def initDatabase(self):
         con = sqlite3.connect(self.database)
 
@@ -68,31 +65,9 @@ class Watchlist():
         con.close()
 
 
-def requestWatchlist(user: str, flare: Flaresolverr):
-    url = f"{LETTERBOXD_BASE_URL}/{user}/watchlist"
-    
-    logger.info(f"Sending request for watchlist page")
-    watchlist_page = flare.request_url(url)
-    if not watchlist_page:
-        return []
-
-    logger.debug(f"Webpage \n {watchlist_page}")
-
-    movies = getMoviesFromLetterboxdWatchlist(watchlist_page)
-    pages = getNumberOfPagesFromLetterboxd(watchlist_page)
-    
-    if pages > 1:
-        for page in range(2, pages + 1):
-            logger.info(f"Sending request for watchlist page {page}")
-            url = f"{LETTERBOXD_BASE_URL}/{user}/watchlist/page/{page}"
-            watchlist_page = flare.request_url(url)
-            if not watchlist_page:
-                break
-
-            movies = movies + getMoviesFromLetterboxdWatchlist(watchlist_page)
-
-    return movies
-
+# TODO: change this into movie perhaps ...
+# hard right now as this uses parse.py, and parse requires movie;
+# thus we have a cyclic dependency
 def requestMovie(url: str, flare: Flaresolverr):
     logger.info(f"Sending movie page request")
     
